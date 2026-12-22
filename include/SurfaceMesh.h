@@ -1,1 +1,4 @@
-
+/*
+Emma De Marchi
+questa classe campiona la griglia e costruisce triangoli validi
+*/
