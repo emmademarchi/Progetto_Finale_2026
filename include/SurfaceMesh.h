@@ -38,8 +38,8 @@ class SurfaceMesh
     private:
     std::vector<Vertex> vertices_;
     std::vector<Triangle> triangles_;
-    double zMax_, zMin_;
     std::size_t nx_, ny_;
+    double zMax_, zMin_;
 };
 
 #endif
