@@ -44,7 +44,7 @@ SurfaceMesh::SurfaceMesh(ParsedFunction& func, const Domain& d, std::size_t nx, 
 
             bool valid = std::isfinite(z);
 
-            vertices_[i * nx_ + j] = {x, y, z, val};
+            vertices_[i * nx_ + j] = {x, y, z, valid};
 
             if(valid)
             {
@@ -60,9 +60,17 @@ SurfaceMesh::SurfaceMesh(ParsedFunction& func, const Domain& d, std::size_t nx, 
         }
     }
 
+    //se nessun vertice è valido cambio i valori di zMin e zMax in 0.0
+    if(zMin_ > zMax_)
+    {
+        zMin_ = 0.0;
+        zMax_ = 0.0;
+    }
+
+
     for(std::size_t i = 0; i < ny_ -1; ++i)
     {
-        for(std::siize_t j = 0; j < nx_ -1; ++j)
+        for(std::size_t j = 0; j < nx_ -1; ++j)
         {
             std::size_t A = i * nx_ + j;
             std::size_t B = A + 1;
@@ -77,7 +85,7 @@ SurfaceMesh::SurfaceMesh(ParsedFunction& func, const Domain& d, std::size_t nx, 
             //controllo di validità triangolo BDC
             if(vertices_[A].valid && vertices_[D].valid && vertices_[C].valid)
             {
-                triangles_.push_back({A, D, C});
+                triangles_.push_back({B, D, C});
             }
         }
     }
