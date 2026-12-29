@@ -1,5 +1,9 @@
 /*
 Emma De Marchi 2137423
+
+questa è una versione provvisoria: se compilata viene fuori una finestra nera con un triangolo colorato
+questa versione l'ho scritta solo per controllare la compilazione del progetto e delle funzioni che ho fatto fin ora
+ho finito i messaggi gratuiti di claude quindi per oggi non vado più avanti
 */
 
 #include "Viewer.h"
@@ -31,6 +35,16 @@ void Viewer::run(const SurfaceMesh& mesh, const Domain& d, const std::vector<dou
     while(!glfwWindowShouldClose(ptrWindow_))
     {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+        glBegin(GL_TRIANGLES); //apre il disegno
+        glColor3f(1,0,0);
+        glVertex3f(0.5, 0.75, 0.0);
+        glColor3f(0,1,0);
+        glVertex3f(-0.25, -0.34, 0.0);
+        glColor3f(0,0,1);
+        glVertex3f(0.47, -0.67, 0.0);
+        glEnd();
+
         glfwSwapBuffers(ptrWindow_);
         glfwPollEvents();
         handleInput();
