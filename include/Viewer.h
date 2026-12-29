@@ -1,5 +1,6 @@
 /*
 Emma De Marchi 2137423
+da commentare bene prima di inviare
 */
 
 #ifndef VIEWER_H
@@ -24,7 +25,7 @@ class Viewer
         Viewer& operator=(const Viewer& view) = delete;
         ~Viewer();
     private:
-    //gestione dei tasti???
+    //gestione dei tasti
     void handleInput();
     //impostazione della camera
     void setupCamera() const ;
@@ -33,7 +34,7 @@ class Viewer
     //disegno della traiettoria
     void drawPath(const SurfaceMesh& mesh, const Domain& d, const std::vector<double>& traiettoria) const ;
 
-    //puntatore alla finestra: che tipo è???
+    //dati membro
     GLFWwindow* ptrWindow_;
     float angolo1_;
     float angolo2_;
