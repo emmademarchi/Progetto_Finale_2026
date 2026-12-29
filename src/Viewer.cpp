@@ -3,7 +3,7 @@ Emma De Marchi 2137423
 
 questa è una versione provvisoria: se compilata viene fuori una finestra nera con un triangolo colorato
 questa versione l'ho scritta solo per controllare la compilazione del progetto e delle funzioni che ho fatto fin ora
-ho finito i messaggi gratuiti di claude quindi per oggi non vado più avanti
+ho finito i messaggi gratuiti di claude quindi per oggi non vado più avanti :)
 */
 
 #include "Viewer.h"
