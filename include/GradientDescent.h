@@ -1,6 +1,6 @@
 /*
 Nicolò Volpato 2145544
-Dichiarazione delle classe GrdientDescent su una ParsedFunction
+Dichiarazione delle classe GradientDescent su una ParsedFunction
 L'algoritmo restituisce DescentResult che contiene la traiettoria (path)
 e i flag di terminazione (converged, reachedN, leftDomain)
 */
@@ -14,7 +14,7 @@ class GradientDescent{
 public:
 	/*
 	Esegue l'algoritmo della discesa del gradiente a passo costante a partire da params
-	@param function = funzione compilata da ExprTk
+	@param function = funzione compilata traimte ExprTk
 	@param params = punto iniziale, passo, iterazioni massime, soglia del gradiente e dominio
 	@return Restituisce un oggetto di tipo DescentResult
 	*/
