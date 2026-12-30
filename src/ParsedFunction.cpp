@@ -7,7 +7,7 @@ compilazione della funzione e derivate
 #include <stdexcept>
 // Costruttore che registra le variabili in symbolTable ed eventuali costanti utili alla compilazione della funzione
 // Parser compila la stringa. Può lanciare eccezioni std::runtime_error
-ParsedFunction::ParsedFunction(const std::string exprStr): exprString(exprStr){
+ParsedFunction::ParsedFunction(const std::string& exprStr): exprString(exprStr){
 	symbolTable.add_variable("x", xVar);
 	symbolTable.add_variable("y", yVar);
 	symbolTable.add_constants();
@@ -16,7 +16,7 @@ ParsedFunction::ParsedFunction(const std::string exprStr): exprString(exprStr){
 	
 	exprtk::parser<double> parser;
 	if (!parser.compile(exprString, expression))
-		throw std::runtime_error("Errore nella compilazione della funzione" + exprString);
+		throw std::runtime_error("Errore nella compilazione della funzione: " + exprString);
 }
 
 // calcola e ritorna il valore della funzione nel punto (x, y)
@@ -29,10 +29,10 @@ double ParsedFunction::f(double x, double y){
 double ParsedFunction::partialDX(double x, double y, double h){
 	return (f(x+h,y)-f(x-h,y))/(2.0*h);
 }
-double partialDY(double x, double y, double h){
+double ParsedFunction::partialDY(double x, double y, double h){
 	return (f(x,y+h)-f(x,y-h))/(2.0*h);
 }
 // restituisce la stringa della funzione inserita in input
-const std::string& toString() const{
+const std::string& ParsedFunction::toString() const{
 	return exprString;
 }
