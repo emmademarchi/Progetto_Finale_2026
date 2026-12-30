@@ -112,14 +112,14 @@ void Viewer::handleInput()
         panX_ += 0.03f;//sposta a destra
     }
 
-    if(glfwGetKey(ptrWindow_, GLFW_KEY_I) == GLFW_PRESS)
-    {
-        panY_ -= 0.03f;//sposta in alto
-    }
-
     if(glfwGetKey(ptrWindow_, GLFW_KEY_K) == GLFW_PRESS)
     {
-        panY_ += 0.03f;//sposta in basso
+        panY_ -= 0.03f;//sposta in basso
+    }
+
+    if(glfwGetKey(ptrWindow_, GLFW_KEY_I) == GLFW_PRESS)
+    {
+        panY_ += 0.03f;//sposta in alto
     }
 }
 
@@ -137,7 +137,7 @@ void Viewer::setupCamera() const
 }
 
 void Viewer::drawSurface(const SurfaceMesh& mesh, const Domain& d) const
-{
+{   
     double range = mesh.getZMax() - mesh.getZMin();
     if(range == 0)
     {
@@ -151,11 +151,14 @@ void Viewer::drawSurface(const SurfaceMesh& mesh, const Domain& d) const
         {
             const Vertex& v = mesh.getVertices()[k];
 
-            double h = (v.z - mesh.getZMin()) / range;
+            double nx = 2.0 * (v.x - d.xMin) / (d.xMax - d.xMin) - 1.0;
+            double ny = 2.0 * (v.y - d.yMin) / (d.yMax - d.yMin) - 1.0;
 
+            double h = (v.z - mesh.getZMin()) / range;
+            
             float s = 0.7f + 0.3f * h;
             glColor3f(0.647f * s, 0.851f * s, 0.992f * s);
-            glVertex3d(v.x, v.y, h - 0.5);
+            glVertex3d(nx, ny, h - 0.5);
         }
     }
     glEnd();
@@ -175,24 +178,19 @@ void Viewer::drawPath(const SurfaceMesh& mesh, const Domain& d, const std::vecto
 
     for(const Point& p : path)
     {
-        glVertex3d(p.x, p.y, (p.z - mesh.getZMin()) / range - 0.5 + 0.02);
+        pathVertex(p, d, mesh.getZMin(), range);
     }
 
     glEnd();
 
     if(!path.empty())
     {
-        double range = mesh.getZMax() - mesh.getZMin();
-        if(range == 0)
-        {
-            range = 1;
-        }
-    glPointSize(10.0f);
+        glPointSize(10.0f);
         glBegin(GL_POINTS);
         glColor3f(0.0f, 0.7f, 0.0f); //verde
-        glVertex3d(path.front().x, path.front().y, (path.front().z - mesh.getZMin()) / range - 0.5 + 0.02); //punto iniziale
+        pathVertex(path.front(), d, mesh.getZMin(), range); //punto iniziale
         glColor3f(0.6f, 0.0f, 0.8f); //viola
-        glVertex3d(path.back().x, path.back().y, (path.back().z - mesh.getZMin()) / range - 0.5 + 0.02); //punto finale
+        pathVertex(path.back(), d, mesh.getZMin(), range); //punto finale
         glEnd();
     }
 }
@@ -209,6 +207,15 @@ void Viewer::drawAxes() const
     glVertex3d(-1.0, -1.0, -0.5);
     glVertex3d(-1.0, -1.0, 100);
     glEnd();
+}
+
+void Viewer::pathVertex(const Point& p, const Domain& d, double zMin, double range) const
+{
+    double nx = 2.0 * (p.x - d.xMin) / (d.xMax - d.xMin) - 1.0;
+    double ny = 2.0 * (p.y - d.yMin) / (d.yMax - d.yMin) - 1.0;
+    double nz = (p.z - zMin) / range - 0.5 + 0.02;
+    glVertex3d(nx, ny, nz);
+
 }
 
 //da controllare Point con gli altri perchè è un tipo provvisorio
