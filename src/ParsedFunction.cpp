@@ -19,3 +19,20 @@ ParsedFunction::ParsedFunction(const std::string exprStr): exprString(exprStr){
 		throw std::runtime_error("Errore nella compilazione della funzione" + exprString);
 }
 
+// calcola e ritorna il valore della funzione nel punto (x, y)
+double ParsedFunction::f(double x, double y){
+	xVar = x;
+	yVar = y;
+	return expression.value();
+}
+// calcolo delle derivate parziali in x e in y
+double ParsedFunction::partialDX(double x, double y, double h){
+	return (f(x+h,y)-f(x-h,y))/(2.0*h);
+}
+double partialDY(double x, double y, double h){
+	return (f(x,y+h)-f(x,y-h))/(2.0*h);
+}
+// restituisce la stringa della funzione inserita in input
+const std::string& toString() const{
+	return exprString;
+}
