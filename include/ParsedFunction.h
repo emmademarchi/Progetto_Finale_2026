@@ -13,7 +13,7 @@ Vengono disattivati la copia e l'assegnamento: pericolo di dangling pointer.
 class ParsedFunction{
 public:
 	// costruttore e distruttore:
-    explicit ParsedFunction(const std::string& exprString);
+    explicit ParsedFunction(const std::string& exprStr);
     ~ParsedFunction() = default;
 	// copia e assegnamento disattivati:
 	ParsedFunction(const ParsedFunction&) = delete;
