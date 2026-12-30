@@ -21,8 +21,4 @@ public:
 	DescentResult run(ParsedFunction& function, const Parameters& params) const;
 };
 
-
-
-
-
 #endif
