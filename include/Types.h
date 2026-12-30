@@ -39,8 +39,8 @@ struct Parameters{
 /*
 Esito dell'algoritmo: 
   @param path = traiettoria
-  @param converged = true se l'algorito si è arrestato se è stato trovato il minimo
-  @param reachedN = true se sono state superate le N iterazioni massime
+  @param converged = true se la norma del gradiente è scesa sotto la soglia
+  @param reachedN = true se si è raggiunto N, numero di iterazioni massime senza convergenza
   @param leftDomain = true se almeno un punto della traiettoria è uscito dal dominio D
   @param iterations = conteggio iterazioni
 */
@@ -50,6 +50,6 @@ struct DescentResult{
   bool reachedN = false;
   bool leftDomain = false;
   int iterations = 0;
-}
+};
 
 #endif
