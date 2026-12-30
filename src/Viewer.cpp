@@ -10,7 +10,7 @@ ho finito i messaggi gratuiti di claude quindi per oggi non vado più avanti
 #include <GLFW/glfw3.h>
 #include <stdexcept>
 
-Viewer::Viewer(int width, int height) : ptrWindow_(nullptr), zoom_(1), angleX_(-60), angleY_(30)
+Viewer::Viewer(int width, int height) : ptrWindow_(nullptr), zoom_(1), angleX_(-60), angleY_(30), panX_(0), panY_(0)
 {
     if(!glfwInit())
     {
@@ -98,6 +98,28 @@ void Viewer::handleInput()
         zoom_ = 1;
         angleX_ = -60;
         angleY_ = 30;
+        panX_ = 0;
+        panY_ = 0;
+    }
+
+    if(glfwGetKey(ptrWindow_, GLFW_KEY_J) == GLFW_PRESS)
+    {
+        panX_ -= 0.03f;//sposta a sinistra
+    }
+
+    if(glfwGetKey(ptrWindow_, GLFW_KEY_L) == GLFW_PRESS)
+    {
+        panX_ += 0.03f;//sposta a destra
+    }
+
+    if(glfwGetKey(ptrWindow_, GLFW_KEY_I) == GLFW_PRESS)
+    {
+        panY_ -= 0.03f;//sposta in alto
+    }
+
+    if(glfwGetKey(ptrWindow_, GLFW_KEY_K) == GLFW_PRESS)
+    {
+        panY_ += 0.03f;//sposta in basso
     }
 }
 
@@ -108,6 +130,7 @@ void Viewer::setupCamera() const
     glOrtho(-3.2, 3.2, -2.4, 2.4, -10, 10);
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
+    glTranslatef(panX_, panY_, 0.0);
     glRotatef(angleX_, 1, 0, 0);
     glRotatef(angleY_, 0, 0, 1);
     glScalef(zoom_, zoom_, zoom_);
