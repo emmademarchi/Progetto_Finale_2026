@@ -17,13 +17,13 @@ public:
     ~ParsedFunction() = default;
 	// copia e assegnamento disattivati:
 	ParsedFunction(const ParsedFunction&) = delete;
-	ParsedFunction operator=(const ParsedFunction&) = delete;
+	ParsedFunction& operator=(const ParsedFunction&) = delete;
 	// calcolo del valore della funzione nel punto (x, y)
 	double f(double x, double y);
 	// calcolo delle derivate parziali in x e in y
-	double partialDerivateX(double x, double y, double h = 1e-5);
-	double partialDerivateY(double x, double y, double h = 1e-5);
-	// restituisce la funzione come stringa, inserita come input
+	double partialDX(double x, double y, double h = 1e-5);
+	double partialDY(double x, double y, double h = 1e-5);
+	// restituisce la stringa della funzione inserita in input
 	const std::string& toString() const;
 
 private:
