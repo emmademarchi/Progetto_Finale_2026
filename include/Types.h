@@ -2,7 +2,6 @@
 Nicolò Volpato 2145544
 Header dei tipi condivisi tra parsing, discesa del gradiente, mesh, viewer e main.
 */
-
 #ifndef TYPES_H
 #define TYPES_H
 
