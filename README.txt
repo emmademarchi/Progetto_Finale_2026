@@ -2,7 +2,7 @@
 
 #componenti : gruppo casuale 6
 -Emma De Marchi    2137423
--Nicolo Volpato    matricola
+-Nicolo Volpato    2145544
 -Simone Castagna   matricola
 
 ## Descrizione generale
