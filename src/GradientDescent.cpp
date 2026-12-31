@@ -13,6 +13,7 @@ e registrazione di tali risultati in un oggetto di tipo DescentResult.
 #include <string>
 
 DescentResult GradientDescent::run(ParsedFunction& function, const Parameters& params) const{
+	// Controllo dello stato di inizio
 	if (params.N <= 0){
 		throw std::invalid_argument("Il numero di iterazioni massime deve essere positivo!");
 	}
@@ -32,23 +33,23 @@ DescentResult GradientDescent::run(ParsedFunction& function, const Parameters& p
 	if (!std::isfinite(z)){
 		throw std::runtime_error("Il valore della funzione nel punto (" + std::to_string(x) + "," + std::to_string(y) + ") non è finito.");
 	}
-
+	// Inizializzazione del risultato e registrazione del punto di inizio
 	DescentResult result;
 	result.iterations = 0;
 	result.converged = false;
 	result.reachedN = false;
 	result.leftDomain = false;
 	result.path.push_back({x, y, z});
-
+	// Registra eventuali uscite dal dominio (senza interrompere l'algoritmo)
 	if (x < params.D.xMin || x > params.D.xMax || y < params.D.yMin || y > params.D.yMax){
 		result.leftDomain = true;
 	}
-
+	// Calcolo del gradiente e verifica della convergenza
 	for (int k = 0; k < params.N; ++k){
 		const double gx = function.partialDX(x, y);
 		const double gy = function.partialDY(x, y);
 		const double norma = std::sqrt(gx*gx + gy*gy);
-
+		// Interruzione del ciclo al verificarsi di una norma non numerica
 		if(!std::isfinite(norma)){
 			break;
 		}
@@ -56,7 +57,7 @@ DescentResult GradientDescent::run(ParsedFunction& function, const Parameters& p
 			result.converged = true;
 			break;
 		}
-
+		// Calcolo del punto successivo e valore di f corrispondente
 		const double nextX = x - params.a * gx;
 		const double nextY = y - params.a * gy;
 		if (!std::isfinite(nextX) || !std::isfinite(nextY)){
@@ -71,13 +72,15 @@ DescentResult GradientDescent::run(ParsedFunction& function, const Parameters& p
 		x = nextX;
 		y = nextY;
 		z = nextZ;
-
+		// Aggiunta netta traiettoria "path" del punto candidato, aggiornamento dell'iterazione corrente
 		result.path.push_back({x, y, z});
 		++result.iterations;
 		if (x < params.D.xMin || x > params.D.xMax || y < params.D.yMin || y > params.D.yMax){
 			result.leftDomain = true;
 		}
 	}
+	// Segnala il raggiungimenti del numero di iterazioni massime,
+	// solo se non si è prima verificata la convergenza
 	if (!result.converged && result.iterations >= params.N){
 		result.reachedN = true;
 	}
