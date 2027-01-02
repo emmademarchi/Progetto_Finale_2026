@@ -83,7 +83,7 @@ SurfaceMesh::SurfaceMesh(ParsedFunction& func, const Domain& d, std::size_t nx, 
                 triangles_.push_back({A, B, C});
             }
             //controllo di validità triangolo BDC
-            if(vertices_[A].valid && vertices_[D].valid && vertices_[C].valid)
+            if(vertices_[B].valid && vertices_[D].valid && vertices_[C].valid)
             {
                 triangles_.push_back({B, D, C});
             }
